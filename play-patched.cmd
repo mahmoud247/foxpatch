@@ -1,22 +1,46 @@
 @echo off
-REM ---------------------------------------------------------------------------
-REM  Play GTA VI through foxhound with the simulation-speed patch applied.
-REM
-REM  - starts the launcher
-REM  - waits for the title's image to be mapped
-REM  - raises the title's simulation-step cap (1/15 s -> 150 ms) in memory
-REM    so the world runs at real speed even below 15 fps
-REM
-REM  Nothing on disk is changed; the patch lives in RAM only and is gone
-REM  when the game exits.  The frame rate is NOT touched.
-REM ---------------------------------------------------------------------------
-setlocal
-set SCRIPT=%~dp0fox-patch.ps1
+setlocal EnableExtensions
 
-echo Starting Foxhound...
-start "" "I:\foxhound\Foxhound.exe"
+:: -----------------------------------------------------------
+::  Play GTA VI through foxhound with the simulation-speed patch.
+::
+::  Drop this file AND fox-patch.ps1 in the same folder (anywhere),
+::  then double-click.  It finds Foxhound.exe automatically on any
+::  drive letter C:-Z:.
+:: -----------------------------------------------------------
 
-echo Waiting for the title, then applying the patch...
+set "SCRIPT=%~dp0fox-patch.ps1"
+
+:: Auto-detect Foxhound.exe on any drive
+set "FOXHOUND="
+for %%D in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
+    if exist "%%D:\foxhound\Foxhound.exe" set "FOXHOUND=%%D:\foxhound\Foxhound.exe"
+    if exist "%%D:\Games\foxhound\Foxhound.exe" set "FOXHOUND=%%D:\Games\foxhound\Foxhound.exe"
+    if exist "%%D:\Games\GTA6\foxhound\Foxhound.exe" set "FOXHOUND=%%D:\Games\GTA6\foxhound\Foxhound.exe"
+)
+
+if not defined FOXHOUND (
+    echo.
+    echo ERROR: Could not find Foxhound.exe automatically.
+    echo Edit this script and set the FOXHOUND path manually.
+    echo.
+    pause
+    exit /b 1
+)
+
+if not exist "%SCRIPT%" (
+    echo.
+    echo ERROR: fox-patch.ps1 not found next to this script.
+    echo Place both files in the same folder.
+    echo.
+    pause
+    exit /b 1
+)
+
+echo Starting Foxhound: %FOXHOUND%
+start "" "%FOXHOUND%"
+
+echo Waiting for the title, then applying the simulation cap...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT%" -CapMs 150 -Rate 0 -WaitSec 900
 
 echo.
