@@ -52,6 +52,16 @@ This takes base ~11–14 fps and outputs ~22–28 fps to the monitor. Generated 
 | `-Restore` | — | Put cap and rate reads back to stock |
 | `-WaitSec 900` | 0 | Wait up to N seconds for the title to map |
 
+## Release
+
+**v1.0** — Initial release
+
+Files:
+- `fox-patch.ps1` — the sim-step cap patcher
+- `play-patched.cmd` — portable launcher (auto-detects Foxhound on any drive)
+
+Download from the [Releases page](https://github.com/mahmoud247/foxpatch/releases) or clone the repo.
+
 ## Disclaimer
 
 This patcher was **written with AI assistance** (PowerShell + Win32 API calls via `Add-Type`). The code is rough around the edges — feel free to clean it up, add a GUI, or port it to other builds. Not affiliated with Rockstar, foxhound, or NVIDIA. Use at your own risk.
