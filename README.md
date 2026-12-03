@@ -68,7 +68,7 @@ Download from the [Releases page](https://github.com/mahmoud247/foxpatch/release
 
 If this project helps you out and you want to support ongoing work, you can send a small one-time tip via Patreon:
 
-* **One-Time Tip ($3):** [Buy Me a Coffee on Patreon](https://www.google.com/search?q=https://www.patreon.com/SolidSnake247/posts/buy-me-coffee-177088353)
+* **One-Time Tip ($3):** [Buy Me a Coffee on Patreon](https://www.patreon.com/SolidSnake247/posts/buy-me-coffee-177088353)
 
 
 ## Disclaimer
