@@ -28,24 +28,25 @@ This takes base ~11–14 fps and outputs ~22–28 fps to the monitor. Generated 
 
    ```powershell
    & '.\fox-patch.ps1' -CapMs 150 -Rate 0
-   ```
 
-   Or double-click `play-patched.cmd` — it launches Foxhound, waits for the game, and applies the patch automatically.
+
+
+Or double-click `play-patched.cmd` — it launches Foxhound, waits for the game, and applies the patch automatically.
 
 3. You should see `cap set to 150 ms` and `read back 150`.
 
 ## Important caveats
 
-- **RAM-only:** nothing on disk is changed. The patch lives in memory and is gone when the game exits — re-apply every launch.
-- **Build-specific:** tested on **GTA VI Xbox Series v1.0.2.1** with **foxhound v0.8.2**. Offsets change with game updates or different builds.
-- **Not a fps fix:** this fixes *world speed*, not frame rate. If you're at 8 fps, the game still renders at 8 fps — it just moves at real speed instead of slow motion.
-- **Tested on RTX 2070 SUPER:** your mileage may vary on other hardware.
-- **Do not upload:** game files, `.rpf` archives, shader caches, logs, saves, or NVIDIA Streamline SDK folders.
+* **RAM-only:** nothing on disk is changed. The patch lives in memory and is gone when the game exits — re-apply every launch.
+* **Build-specific:** tested on **GTA VI Xbox Series v1.0.2.1** with **foxhound v0.8.2**. Offsets change with game updates or different builds.
+* **Not a fps fix:** this fixes *world speed*, not frame rate. If you're at 8 fps, the game still renders at 8 fps — it just moves at real speed instead of slow motion.
+* **Tested on RTX 2070 SUPER:** your mileage may vary on other hardware.
+* **Do not upload:** game files, `.rpf` archives, shader caches, logs, saves, or NVIDIA Streamline SDK folders.
 
 ## Options
 
 | Switch | Default | What it does |
-|--------|---------|--------------|
+| --- | --- | --- |
 | `-CapMs 150` | 150 | Max simulation step in ms |
 | `-Rate 0` | 0 | Pin title frame rate (fps); 0 = off |
 | `-Status` | — | Read state back, change nothing |
@@ -57,11 +58,20 @@ This takes base ~11–14 fps and outputs ~22–28 fps to the monitor. Generated 
 **v1.0** — Initial release
 
 Files:
-- `fox-patch.ps1` — the sim-step cap patcher
-- `play-patched.cmd` — portable launcher (auto-detects Foxhound on any drive)
+
+* `fox-patch.ps1` — the sim-step cap patcher
+* `play-patched.cmd` — portable launcher (auto-detects Foxhound on any drive)
 
 Download from the [Releases page](https://github.com/mahmoud247/foxpatch/releases) or clone the repo.
+
+## Support
+
+If this project helps you out and you want to support ongoing work, you can send a small one-time tip via Patreon:
+
+* **One-Time Tip ($3):** [Buy Me a Coffee on Patreon](https://www.google.com/search?q=https://www.patreon.com/SolidSnake247/posts/buy-me-coffee-177088353)
+
 
 ## Disclaimer
 
 This patcher was **written with AI assistance** (PowerShell + Win32 API calls via `Add-Type`). The code is rough around the edges — feel free to clean it up, add a GUI, or port it to other builds. Not affiliated with Rockstar, foxhound, or NVIDIA. Use at your own risk.
+
